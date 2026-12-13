@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application | ByteBridge Technologies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    
+    <span>CAREERS / JOIN OUR TEAM</span>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <p>YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Job Application</h1>
+        <small>Complete the form below to apply for a position at ByteBridge Technologies.</small>
+    </div>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="steps">
+        <span class="active">01 Personal</span>
+        <span>02 Position</span>
+        <span>03 Education</span>
+        <span>04 Experience</span>
+        <span>05 Skills</span>
+    </div>
+
+    <form id="applicationForm" enctype="multipart/form-data">
+
+        <!-- PERSONAL DETAILS -->
+        <section class="form-section active">
+            <h2>01. Personal Details</h2>
+
+            <div class="grid">
+                <label>Full Name *
+                    <input type="text" name="full_name" required>
+                </label>
+
+                <label>Email *
+                    <input type="email" name="email" required>
+                </label>
+
+                <label>Mobile Number *
+                    <input type="tel" name="mobile" pattern="[0-9]{10}" required>
+                </label>
+
+                <label>Date of Birth *
+                    <input type="date" name="dob" required>
+                </label>
+
+                <label>Gender *
+                    <select name="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </label>
+
+                <label>Current City *
+                    <input type="text" name="city" required>
+                </label>
+
+                <label class="full">Address *
+                    <textarea name="address" required></textarea>
+                </label>
+            </div>
+        </section>
+
+        <!-- POSITION -->
+        <section class="form-section">
+            <h2>02. Position Applied For</h2>
+
+            <div class="grid">
+                <label>Position *
+                    <select name="position" required>
+                        <option value="">Select position</option>
+                        <option>Software Developer</option>
+                        <option>Frontend Developer</option>
+                        <option>Backend Developer</option>
+                        <option>UI/UX Designer</option>
+                        <option>Data Analyst</option>
+                        <option>QA Engineer</option>
+                    </select>
+                </label>
+
+                <label>Employment Type *
+                    <select name="employment_type" required>
+                        <option value="">Select type</option>
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Internship</option>
+                        <option>Contract</option>
+                    </select>
+                </label>
+
+                <label>Expected Salary (LPA)
+                    <input type="number" name="salary" min="0">
+                </label>
+
+                <label>Available Joining Date *
+                    <input type="date" name="join_date" required>
+                </label>
+
+                <label>Willing to Relocate?
+                    <select name="relocate">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="form-section">
+            <h2>03. Education Details</h2>
+
+            <div id="educationList">
+                <div class="repeat-card">
+                    <h3>Qualification 1</h3>
+
+                    <div class="grid">
+                        <label>Degree *
+                            <input name="education[0][degree]" required>
+                        </label>
+
+                        <label>Institution *
+                            <input name="education[0][institution]" required>
+                        </label>
+
+                        <label>Year of Completion *
+                            <input type="number" name="education[0][year]" required>
+                        </label>
+
+                        <label>CGPA / Percentage
+                            <input name="education[0][score]">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="add-btn" id="addEducation">
+                + Add Qualification
+            </button>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="form-section">
+            <h2>04. Work Experience</h2>
+
+            <label class="fresher">
+                <input type="checkbox" id="fresher" name="fresher" value="1">
+                I am a fresher
+            </label>
+
+            <div id="experienceArea">
+                <div id="experienceList">
+                    <div class="repeat-card">
+                        <h3>Experience 1</h3>
+
+                        <div class="grid">
+                            <label>Job Title
+                                <input name="experience[0][title]">
+                            </label>
+
+                            <label>Company
+                                <input name="experience[0][company]">
+                            </label>
+
+                            <label>From
+                                <input type="month" name="experience[0][from]">
+                            </label>
+
+                            <label>To
+                                <input type="month" name="experience[0][to]">
+                            </label>
+
+                            <label class="full">Responsibilities
+                                <textarea name="experience[0][details]"></textarea>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="add-btn" id="addExperience">
+                    + Add Experience
+                </button>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="form-section">
+            <h2>05. Skills & Documents</h2>
+
+            <label>Skills *
+                <div class="skill-input">
+                    <input type="text" id="skillInput" placeholder="Enter a skill">
+                    <button type="button" id="addSkill">Add</button>
+                </div>
+            </label>
+
+            <div id="skillTags"></div>
+            <input type="hidden" name="skills" id="skills">
+
+            <br>
+
+            <label>Portfolio / LinkedIn
+                <input type="url" name="portfolio" placeholder="https://">
+            </label>
+
+            <br><br>
+
+            <label>Upload Resume * (PDF/DOC/DOCX, max 2MB)
+                <input type="file" name="resume" id="resume"
+                       accept=".pdf,.doc,.docx" required>
+            </label>
+
+            <br><br>
+
+            <label>Why should we hire you?
+                <textarea name="why_hire"></textarea>
+            </label>
+
+            <br>
+
+            <label class="declaration">
+                <input type="checkbox" name="declaration" value="yes" required>
+                I confirm that the information provided is correct.
+            </label>
+        </section>
+
+        <div class="buttons">
+            <button type="button" id="prevBtn" disabled>← Back</button>
+            <button type="button" id="nextBtn">Continue →</button>
+            <button type="submit" id="submitBtn" hidden>Submit Application</button>
+        </div>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

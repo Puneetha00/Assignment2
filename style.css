@@ -1,0 +1,301 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f7f5;
+    color: #19333a;
+}
+
+header {
+    background: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dce9e5;
+}
+
+header h2 {
+    color: #087e83;
+    font-size: 19px;
+}
+
+header span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #788d91;
+}
+
+.container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 25px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading p {
+    color: #087e83;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.heading h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.heading small {
+    color: #788d91;
+}
+
+.progress {
+    height: 6px;
+    background: #dce9e5;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+#progressBar {
+    width: 20%;
+    height: 6px;
+    background: #087e83;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.steps span {
+    font-size: 12px;
+    color: #8a9b9e;
+}
+
+.steps .active {
+    color: #087e83;
+    font-weight: bold;
+}
+
+form {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #173b3b12;
+}
+
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.form-section h2 {
+    font-size: 22px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e2ece9;
+    padding-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #38545a;
+}
+
+input, select, textarea {
+    width: 100%;
+    margin-top: 9px;
+    padding: 12px;
+    border: 1px solid #dce7e4;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #087e83;
+    box-shadow: 0 0 0 2px #087e8315;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.repeat-card {
+    border: 1px solid #dce9e5;
+    background: #fbfefd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.repeat-card h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+    color: #087e83;
+}
+
+.add-btn {
+    background: #e8f5f2;
+    color: #087e83;
+    border: 1px dashed #087e83;
+    padding: 12px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.fresher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.fresher input,
+.declaration input {
+    width: auto;
+}
+
+.skill-input {
+    display: flex;
+    gap: 10px;
+}
+
+.skill-input button {
+    margin-top: 9px;
+    padding: 0 20px;
+    background: #087e83;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#skillTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.skill-tag {
+    background: #e8f5f2;
+    color: #087e83;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.skill-tag button {
+    background: none;
+    border: none;
+    color: #087e83;
+    cursor: pointer;
+    margin-left: 7px;
+}
+
+.declaration {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #e2ece9;
+}
+
+.buttons button {
+    padding: 13px 23px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#prevBtn {
+    background: white;
+    border: 1px solid #dce7e4;
+    color: #38545a;
+}
+
+#nextBtn, #submitBtn {
+    background: #087e83;
+    border: none;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    color: #c04c40;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+
+    header span {
+        font-size: 8px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .steps span {
+        font-size: 9px;
+    }
+}
